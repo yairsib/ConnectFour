@@ -1,0 +1,269 @@
+/* ============================= */
+/*   RESET + בסיס כללי          */
+/* ============================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #1e3c72, #2a5298, #111827);
+    direction: rtl;
+    color: #f9fafb;
+}
+
+/* ============================= */
+/*   מבנה האפליקציה             */
+/* ============================= */
+.app {
+    max-width: 960px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 24px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================= */
+/*   פאנל הגדרות                */
+/* ============================= */
+.config-panel {
+    width: 100%;
+    max-width: 720px;
+    background: rgba(15, 23, 42, 0.92);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-top: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.config-panel h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 1.3rem;
+}
+
+.config-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.config-row label {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.92rem;
+    color: #e5e7eb;
+}
+
+.config-row input,
+.config-row select {
+    margin-top: 6px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    background: rgba(15, 23, 42, 0.9);
+    color: #f9fafb;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.15s ease;
+}
+
+.config-row input:focus,
+.config-row select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6);
+}
+
+/* ============================= */
+/*   כפתורים                    */
+/* ============================= */
+.primary-btn,
+.secondary-btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    margin-top: 10px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    transition: 0.12s ease;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    box-shadow: 0 10px 20px rgba(22, 163, 74, 0.4);
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: rgba(15, 23, 42, 0.9);
+    color: #e5e7eb;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+}
+
+.secondary-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* ============================= */
+/*   סטטוס בשלב המשחק           */
+/* ============================= */
+.status-bar {
+    width: 100%;
+    max-width: 720px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.8);
+}
+
+.turn-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1rem;
+}
+
+.player-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 2px solid #0f172a;
+}
+
+.thinking {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #fbbf24;
+}
+
+.winner-message {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #4ade80;
+}
+
+/* ============================= */
+/*   לוח המשחק                  */
+/* ============================= */
+.board {
+    margin-top: 20px;
+    padding: 14px;
+    background: radial-gradient(circle at center, #1d4ed8, #1d3557);
+    border-radius: 22px;
+    border: 2px solid rgba(15, 23, 42, 0.9);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.95);
+}
+
+.board-row {
+    display: flex;
+}
+
+/* תא בלוח (מה שביקשת — לבן) */
+.board-cell {
+    width: 60px;
+    height: 60px;
+    margin: 4px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    transition: 0.08s ease;
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.board-cell:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 2px rgba(248, 250, 252, 0.6),
+    inset 0 0 4px rgba(0, 0, 0, 0.25);
+}
+
+
+/* דיסק של שחקן */
+.disc {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    border: 2px solid rgba(15, 23, 42, 0.7);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.7);
+
+    /* ההנפשה עצמה */
+    animation: disc-drop 0.34s ease-out;
+}
+
+/* ============================= */
+/*   כפתורים מתחת ללוח         */
+/* ============================= */
+.buttons-row {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ============================= */
+/*   הודעה (ניצחון/תיקו)        */
+/* ============================= */
+.info-message {
+    margin-top: 14px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.85);
+}
+
+/* ============================= */
+/*   רספונסיביות                */
+/* ============================= */
+@media (max-width: 600px) {
+    .board-cell {
+        width: 46px;
+        height: 46px;
+    }
+
+    .disc {
+        width: 36px;
+        height: 36px;
+    }
+
+    .config-panel,
+    .status-bar {
+        padding: 14px 12px;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+}
