@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./index.css";
 
-// צבעים: שם בעברית + ערך HEX
 const COLOR_OPTIONS = [
     { name: "אדום", value: "#e74c3c" },
     { name: "כחול", value: "#3498db" },
@@ -11,18 +10,18 @@ const COLOR_OPTIONS = [
     { name: "כתום", value: "#e67e22" },
 ];
 
-// יצירת לוח ריק
+
 function createEmptyBoard(rows, cols) {
     return Array.from({ length: rows }, () => Array(cols).fill(null));
 }
 
-// בדיקת ניצחון – 4 בשורה
+
 function checkWinner(board, player) {
     const rows = board.length;
     const cols = board[0].length;
     const t = player;
 
-    // אופקי
+
     for (let r = 0; r < rows; r++) {
         for (let c = 0; c <= cols - 4; c++) {
             if (
@@ -36,7 +35,7 @@ function checkWinner(board, player) {
         }
     }
 
-    // אנכי
+
     for (let c = 0; c < cols; c++) {
         for (let r = 0; r <= rows - 4; r++) {
             if (
@@ -50,7 +49,7 @@ function checkWinner(board, player) {
         }
     }
 
-    // אלכסון ימינה־למטה
+
     for (let r = 0; r <= rows - 4; r++) {
         for (let c = 0; c <= cols - 4; c++) {
             if (
@@ -64,7 +63,7 @@ function checkWinner(board, player) {
         }
     }
 
-    // אלכסון שמאלה־למטה
+
     for (let r = 0; r <= rows - 4; r++) {
         for (let c = 3; c < cols; c++) {
             if (
@@ -94,11 +93,11 @@ function findTargetRow(board, col) {
 }
 
 export default function App() {
-    const [screen, setScreen] = useState("config"); // "config" | "game"
+    const [screen, setScreen] = useState("config");
 
     const [rows, setRows] = useState(6);
     const [cols, setCols] = useState(7);
-    const [mode, setMode] = useState("human"); // "human" | "computer"
+    const [mode, setMode] = useState("human"); //
 
     const [p1Color, setP1Color] = useState(COLOR_OPTIONS[0].value);
     const [p2Color, setP2Color] = useState(COLOR_OPTIONS[1].value);
@@ -144,7 +143,7 @@ export default function App() {
         setScreen("game");
     };
 
-    // אנימציית נפילה: הדיסק עובר שורה־שורה עד ל־targetRow
+
     const startAnimatedDrop = (player, col, targetRow) => {
         setIsAnimating(true);
 
@@ -155,12 +154,12 @@ export default function App() {
             setBoard((prevBoard) => {
                 const newBoard = prevBoard.map((row) => [...row]);
 
-                // ניקוי המיקום הקודם של האנימציה (רק בעמודה הזו, ורק השורה הקודמת)
+
                 if (prevRow !== null && newBoard[prevRow][col] === player) {
                     newBoard[prevRow][col] = null;
                 }
 
-                // מציבים את החלק בשורה הנוכחית
+
                 newBoard[currentRow][col] = player;
 
                 return newBoard;
@@ -169,9 +168,9 @@ export default function App() {
             if (currentRow < targetRow) {
                 prevRow = currentRow;
                 currentRow += 1;
-                setTimeout(step, 45); // מהירות הנפילה – קטן יותר = יותר מהר
+                setTimeout(step, 45);
             } else {
-                // הגענו לשורה הסופית – קובעים תוצאה / תור הבא
+
                 setBoard((prevBoard) => {
                     const finalBoard = prevBoard.map((row) => [...row]);
                     finalBoard[targetRow][col] = player;
@@ -202,18 +201,18 @@ export default function App() {
             }
         };
 
-        // מתחילים את האנימציה
+
         step();
     };
 
-    // מהלך של שחקן אנושי
+
     const handleHumanMove = (colIndex) => {
         if (winner) return;
         if (isComputerThinking || isAnimating) return;
-        if (mode === "computer" && currentPlayer === 2) return; // בתור המחשב – המשתמש לא משחק
+        if (mode === "computer" && currentPlayer === 2) return;
 
         const targetRow = findTargetRow(board, colIndex);
-        if (targetRow === null) return; // עמודה מלאה
+        if (targetRow === null) return;
 
         startAnimatedDrop(currentPlayer, colIndex, targetRow);
     };
@@ -223,7 +222,7 @@ export default function App() {
         if (mode !== "computer") return;
         if (winner) return;
         if (currentPlayer !== 2) return;
-        if (isAnimating) return; // אל תתחיל לחשוב בזמן אנימציה
+        if (isAnimating) return;
 
         setIsComputerThinking(true);
 
@@ -247,7 +246,7 @@ export default function App() {
             if (targetRow === null) return;
 
             startAnimatedDrop(2, randomCol, targetRow);
-        }, 800); // "זמן חשיבה" לפני בחירת עמודה
+        }, 800);
 
         return () => clearTimeout(timeoutId);
     }, [currentPlayer, mode, winner, board, cols, isAnimating]);
